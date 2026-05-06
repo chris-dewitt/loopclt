@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LoopCLT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary">
+        <a class="brand" href="#feed" aria-label="LoopCLT home">
+          <span class="brand-mark">LC</span>
+          <span>
+            <strong>LoopCLT</strong>
+            <small>Charlotte, NC</small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Sections">
+          <a href="#feed" class="is-active" data-view="feed">
+            <span aria-hidden="true">#</span>
+            Feed
+          </a>
+          <a href="#meetups" data-view="meetups">
+            <span aria-hidden="true">+</span>
+            Meetups
+          </a>
+          <a href="#crews" data-view="crews">
+            <span aria-hidden="true">*</span>
+            Crews
+          </a>
+          <a href="#map" data-view="map">
+            <span aria-hidden="true">@</span>
+            City Map
+          </a>
+        </nav>
+
+        <section class="side-panel">
+          <p class="label">Your orbit</p>
+          <div class="orbit-list">
+            <span>South End runners</span>
+            <span>NoDa studio nights</span>
+            <span>Plaza Midwood bites</span>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main-stage">
+        <header class="topbar">
+          <div>
+            <p class="label">Social discovery for Charlotte</p>
+            <h1>Art, tables, miles, and good work in one local loop.</h1>
+          </div>
+          <button class="primary-action" id="open-compose" type="button">Post a plan</button>
+        </header>
+
+        <section class="hero-strip" aria-label="Charlotte highlights">
+          <div class="hero-image" role="img" aria-label="Illustrated Charlotte skyline with activity routes"></div>
+          <div class="hero-copy">
+            <p class="label">Tonight's pulse</p>
+            <h2>Find people who want the same Charlotte evening you do.</h2>
+            <p>
+              Follow neighborhood plans, join a run, save a dinner table, or turn a spare hour into a volunteer shift.
+            </p>
+          </div>
+        </section>
+
+        <section class="composer" id="composer" aria-label="Create a post">
+          <div class="avatar avatar-self" aria-hidden="true">You</div>
+          <form id="post-form">
+            <label>
+              <span class="sr-only">Post text</span>
+              <textarea id="post-text" rows="3" maxlength="180" placeholder="Share a Charlotte plan, invite, or find..."></textarea>
+            </label>
+            <div class="composer-actions">
+              <select id="post-category" aria-label="Post category">
+                <option value="Art">Art</option>
+                <option value="Dining">Dining</option>
+                <option value="Running">Running</option>
+                <option value="Volunteering">Volunteering</option>
+              </select>
+              <select id="post-neighborhood" aria-label="Neighborhood">
+                <option>South End</option>
+                <option>NoDa</option>
+                <option>Uptown</option>
+                <option>Plaza Midwood</option>
+                <option>Camp North End</option>
+                <option>Dilworth</option>
+              </select>
+              <button type="submit">Share</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="filters" aria-label="Feed filters">
+          <button class="filter-chip is-active" type="button" data-filter="All">All</button>
+          <button class="filter-chip" type="button" data-filter="Art">Art</button>
+          <button class="filter-chip" type="button" data-filter="Dining">Dining</button>
+          <button class="filter-chip" type="button" data-filter="Running">Running</button>
+          <button class="filter-chip" type="button" data-filter="Volunteering">Volunteering</button>
+        </section>
+
+        <section class="content-layout">
+          <div class="feed-column" id="feed" aria-live="polite"></div>
+
+          <aside class="right-rail">
+            <section class="rail-section" id="meetups">
+              <div class="section-heading">
+                <p class="label">Up next</p>
+                <h3>Meetups</h3>
+              </div>
+              <div id="meetup-list"></div>
+            </section>
+
+            <section class="rail-section" id="crews">
+              <div class="section-heading">
+                <p class="label">Join a circle</p>
+                <h3>Crews</h3>
+              </div>
+              <div id="crew-list"></div>
+            </section>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>

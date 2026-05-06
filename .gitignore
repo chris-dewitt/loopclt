@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Local/generated files
+tmp/
+output/
+*.log
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment secrets
+.env
+.env.*
+config.js
+
+# Legacy local helpers
+make_app_summary_pdf.py
